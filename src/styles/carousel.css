@@ -1,0 +1,202 @@
+/* container size control - adjust max-width as needed */
+.carousel-root {
+  position: relative;
+  width: 100%;
+  max-width: 1300px; /* change to fit your page width */
+  margin: 0 auto;
+  user-select: none;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* viewport + strip */
+.carousel-viewport {
+  position: relative; /* important for overlay positioning */
+  overflow: hidden;
+  border-radius: 6px;
+  background: transparent;
+}
+.carousel-strip {
+  display: flex;
+  align-items: stretch;
+  transition: transform 500ms cubic-bezier(.2,.8,.2,1);
+  will-change: transform;
+  /* width is set inline by JS (images.length * slideW px) */
+}
+.carousel-slide {
+  flex: 0 0 auto; /* width will be set inline by the component */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.carousel-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
+  -webkit-user-drag: none;
+  user-drag: none;
+  object-position: center center;
+}
+
+/* responsive image heights */
+@media (min-width: 640px) {
+  .carousel-img { height: 480px; }
+}
+@media (min-width: 900px) {
+  .carousel-img { height: 560px; }
+}
+@media (min-width: 1200px) {
+  .carousel-img { height: 600px; }
+}
+
+/* --- overlay layer (fixed) --- */
+.carousel-overlay {
+  position: absolute;
+  inset: 0; /* full cover over images */
+  pointer-events: none; /* clicks pass through by default */
+  z-index: 30; /* sits above images */
+  display: block;
+}
+
+/* caption box (black rounded pill style) */
+.carousel-caption {
+  position: absolute;
+  pointer-events: auto;
+  max-width: 480px;
+  padding: 0;
+  transition: opacity 320ms ease, transform 320ms ease;
+  opacity: 0;
+  transform: translateY(6px);
+  will-change: opacity, transform;
+  /* when active we will use inline key change so transition triggers */
+}
+.carousel-caption .caption-inner {
+  background: rgba(24,24,24,0.94);
+  color: #fff;
+  padding: 18px 24px;
+  border-radius: 22px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  line-height: 1.05;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.25);
+  display: inline-block;
+}
+
+/* caption placements */
+.caption-right { right: 6%; top: 18%; text-align: left; }
+.caption-left  { left: 6%;  top: 18%; text-align: left; }
+
+/* visible state helper: when caption element is re-rendered it will appear */
+.carousel-caption[style] { opacity: 0.99; transform: translateY(0); }
+
+/* CTA button */
+.carousel-cta-wrap { position: absolute; pointer-events: auto; transition: opacity 260ms ease, transform 260ms ease; }
+.carousel-cta {
+  display: inline-block;
+  background: #fff;
+  color: #111;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.12);
+}
+.cta-right { right: 6%; }
+.cta-left  { left: 6%; }
+
+/* Dots - fixed centered inside image bottom, ring style */
+.carousel-dots {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 14%;
+  display: flex;
+  gap: 12px;
+  pointer-events: auto;
+  z-index: 40;
+}
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: transparent;             /* hollow ring default */
+  border: 3px solid rgba(255,255,255,0.95);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 180ms ease;
+}
+.dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent; /* inner dot visible only for active */
+  transition: background 180ms ease, transform 180ms ease;
+  transform: scale(1);
+  box-shadow: none;
+}
+.dot:hover { transform: scale(1.05); }
+.dot.dot-active {
+  border-color: rgba(255,255,255,1);
+}
+.dot.dot-active::after {
+  background: rgba(18,18,18,0.95); /* dark inner dot when active */
+}
+
+/* arrows */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.96);
+  border: 0;
+  font-size: 22px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(2,6,23,0.12);
+  cursor: pointer;
+  z-index: 45;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.carousel-arrow.prev { left: 12px; }
+.carousel-arrow.next { right: 12px; }
+.carousel-arrow:hover { transform: translateY(-50%) scale(1.04); }
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .caption-inner { font-size: 10px; padding: 10px 14px; border-radius: 12px; max-width: 260px; }
+  .carousel-img { height: 260px; }
+  .carousel-dots { bottom: 10%; gap: 8px; }
+  .dot { width: 14px; height: 14px; border-width: 2px; }
+  .dot::after { width: 6px; height: 6px; }
+  .carousel-cta { padding: 10px 14px; font-size: 10px; border-radius: 10px; }
+  .carousel-arrow { width: 38px; height: 38px; font-size: 18px; }
+  .carousel-caption{
+    font-size: 10px;
+  }
+  .carousel-caption[style]{
+    font-size: 10px;
+  }
+}
+
+/* small accessibility / focus style */
+.dot:focus, .carousel-arrow:focus, .carousel-cta:focus {
+  outline: 3px solid rgba(0,0,0,0.06);
+  outline-offset: 3px;
+}

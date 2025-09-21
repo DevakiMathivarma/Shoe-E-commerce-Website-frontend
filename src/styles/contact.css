@@ -1,0 +1,207 @@
+/* src/styles/contact.css */
+:root {
+  --teal: #274C49;
+  --muted: #6b6b6b;
+  --container: 1180px;
+  --accent: #2d8a7a;
+  --paper: #fff;
+}
+
+/* layout container */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+
+/* HERO two-column */
+.contact-hero {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+  align-items: center;
+  position: relative;
+}
+
+.contact-left h2 {
+  font-family: "Georgia", serif;
+  font-size: 40px;       /* larger like screenshot */
+  margin: 12px 0 20px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.contact-info h3 {
+  font-size: 26px;       /* larger "For Online Orders" */
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+/* Contact paragraph body text — slightly larger & spaced */
+.contact-info p {
+  color: #111;
+  line-height: 1.8;
+  font-size: 18px;       /* larger readable text */
+  margin-bottom: 18px;
+  max-width: 520px;
+}
+
+/* emphasize labels inside contact info */
+.contact-info strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.contact-info a { color: var(--teal); text-decoration: underline; }
+
+
+.contact-right {
+  position: relative;
+  overflow: visible;
+  height: 420px;
+  
+}
+
+
+.contact-right-image {
+  position: absolute;
+
+  width: 820px;
+  height: 420px;
+
+  background-position: 70% 40%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: 2;
+  box-shadow: 0 34px 90px rgba(20,20,20,0.18);
+  transform: translateX(0);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+/* Divider */
+.divider {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 28px 0;
+}
+
+/* ENQUIRY FORM */
+.enquiry-title { font-family: "Georgia", serif; font-size: 20px; margin-bottom: 18px; text-align: center;}
+.enquiry-form {
+  width: 100%;
+  max-width: 700px;           /* constrained width to center */
+  margin: 0 auto;
+  background: transparent;
+}
+
+/* grid for fields */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: auto;
+}
+
+/* field layout types */
+.field-full { display:flex; flex-direction:column; gap:8px; }
+.field-half { display:flex; flex-direction:column; gap:8px; }
+
+/* For two columns (email + phone) we override by making container CSS below */
+@media (min-width: 740px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr; /* by default two columns, full width items span two columns */
+  }
+  .field-full { grid-column: 1 / -1; } /* full width */
+  .field-half { grid-column: auto; }   /* half width */
+}
+
+/* inputs */
+label { font-weight: 600; font-size: 14px; color: #111; }
+input, textarea {
+  border: 1px solid #bdbdbd;
+  padding: 10px 12px;
+  border-radius: 2px;
+  font-size: 14px;
+  outline: none;
+  transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease;
+}
+input:focus, textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 10px 28px rgba(39,76,73,0.06);
+  transform: translateY(-1px);
+}
+
+/* errors & messages */
+.field-error { color: #b00020; font-size: 13px; margin-top: 4px; }
+
+/* send button */
+.btn-send {
+  display:inline-block;
+  margin-top: 8px;
+  background: var(--teal);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform .14s ease, box-shadow .14s ease;
+  width:20%;
+}
+.btn-send:active { transform: translateY(1px); }
+.btn-send[disabled] { opacity: 0.8; cursor: default; }
+
+/* result area */
+.result-area { margin-top: 12px; }
+.result-area .success { display:flex; align-items:center; gap:10px; color: var(--accent); font-weight:600; }
+.result-area .error { color: #b00020; }
+@media (min-width: 740px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .field-full { grid-column: 1 / -1; }
+}
+
+/* responsive font scale for tablet / mobile */
+@media (max-width: 1024px) {
+  .contact-left h2 { font-size: 36px; }
+  .contact-info h3 { font-size: 24px; }
+  .contact-info p { font-size: 17px; max-width: 520px; }
+  .enquiry-form { max-width: 680px; padding: 0 8px; }
+  .contact-right-image { width: 520px; height: 320px; background-position: 60% 40%; }
+}
+
+@media (max-width: 768px) {
+  .contact-left h2 { font-size: 32px; }
+  .contact-info h3 { font-size: 22px; }
+  .contact-info p { font-size: 16px; line-height: 1.7; }
+  .enquiry-form { max-width: 560px; padding: 0 12px; }
+  .btn-send { width: 100%; padding: 12px; }
+  /* stack hero columns on smaller screens */
+  .contact-hero { grid-template-columns: 1fr; gap: 18px; }
+  .contact-right { order: -1; justify-self: center; }
+  .contact-right-image { width: 360px; height: 260px; left: 50%; transform: translateX(-50%); top: 0; }
+}
+
+/* small phones */
+@media (max-width: 520px) {
+  .contact-left h2 { font-size: 28px; text-align: left; }
+  .contact-info h3 { font-size: 20px; }
+  .contact-info p { font-size: 15px; }
+  .enquiry-form { max-width: 140%; padding: 0 12px; }
+  .contact-right-image, .contact-right-ring { display: none; }
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* one column only */
+  gap: 18px;    
+  width: 100%;   
+  margin: auto;           /* spacing between rows */
+}
+
+.field-full,
+.field-half {
+  grid-column: 1 / -1; /* make every field span full width */
+}
+.contact-right-image { width: 360px; height: 260px;}
+
+}

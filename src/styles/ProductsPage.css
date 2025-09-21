@@ -1,0 +1,171 @@
+/* ===== Filters: top horizontal bar + dropdown panels (PURE CSS) ===== */
+
+/* make page flow vertically so filters are on top and products below */
+.products-page {
+  display: block;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Top filter bar that stretches full width */
+.filters-panel {
+  width: 100%;
+  background: #ffffff;
+  padding: 12px 18px;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px; /* space between filters and products */
+  position: relative;
+  z-index: 60; /* sit above product cards when dropdown opens */
+}
+
+/* left label "Filters ➝" */
+.filters-panel > h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+  white-space: nowrap;
+  padding-right: 12px;
+}
+
+/* each pill / filter container (keeps dropdown anchored) */
+.filter-section {
+  position: relative;        /* dropdown will be positioned absolute to this */
+  display: inline-block;
+}
+
+/* pill header appearance (Style, Size, Brands, Color) */
+.filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 170px;
+  padding: 10px 16px;
+  background: #e6e6e6;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.02) inset;
+}
+
+/* caret text already provided by JSX; make it tidy */
+.filter-header > span:last-child {
+  margin-left: 10px;
+  font-size: 14px;
+  color: #222;
+}
+
+/* dropdown panel that appears below each pill */
+.filter-options {
+  position: absolute;
+  top: calc(100% + 10px);   /* always below the pill */
+  left: 0;
+  min-width: 240px;
+  background: #fff;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  box-shadow: 0 12px 34px rgba(0,0,0,0.12);
+  padding: 10px;
+  z-index: 1200;             /* above products */
+}
+
+/* items inside dropdown */
+.filter-option {
+  padding: 10px 12px;
+  font-size: 15px;
+  color: #111;
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: 2px;
+}
+.filter-option:hover {
+  background: #f6f6f6;
+}
+
+/* active filter style */
+.filter-option.active {
+  color: var(--teal, #274C49);
+  font-weight: 700;
+}
+
+/* Color panel layout — show small grid of color swatches/text.
+   We use nth-of-type(4) because your filterSections order is Style, Size, Brands, Color.
+   nth-of-type selects the 4th .filter-section (h3 is not a .filter-section so it won't count). */
+.filter-section:nth-of-type(4) .filter-options {
+  min-width: 260px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/* small polish + responsive */
+@media (max-width: 960px) {
+  .filters-panel { overflow-x: auto; padding: 10px; gap: 10px; -webkit-overflow-scrolling: touch; }
+  .filter-header { min-width: 140px; padding: 9px 12px; }
+  .filter-options { left: 0; min-width: 180px; }
+}
+
+@media (max-width: 520px) {
+  .filters-panel { flex-wrap: nowrap; }
+  .filters-panel > h3 { font-size: 18px; padding-right: 8px; }
+}
+
+
+.products-grid {
+  flex: 1;
+}
+
+.sortby {
+  text-align: right;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: all 0.2s ease;
+}
+
+.product-img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.buy-btn, .cart-btn {
+  flex: 1;
+  margin: 0 4px;
+  padding: 6px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.buy-btn {
+  background: #333;
+  color: #fff;
+}
+
+.cart-btn {
+  background: var(--teal);
+  color: #fff;
+}

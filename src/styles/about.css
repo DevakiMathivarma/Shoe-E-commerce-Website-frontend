@@ -1,0 +1,316 @@
+/* src/styles/about.css */
+body{
+    overflow-x: hidden;
+}
+/* Variables */
+:root{
+  --teal: #274C49;
+  --muted: #6b6b6b;
+  --accent: #e07b7b;
+  --container: 1200px;
+  --shadow-strong: 0 20px 40px rgba(20,20,20,0.12);
+  --shadow-soft: 0 8px 20px rgba(30,30,30,0.06);
+}
+
+/* Page container helper */
+.container{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+
+/* ABOUT HERO GRID */
+.about-hero{
+  display: grid;
+  grid-template-columns: 1fr 420px; /* left takes remaining, right fixed circle */
+  gap: 28px;
+  align-items: center;
+  position: relative;
+  overflow: visible;
+}
+
+/* LEFT */
+.hero-left { padding-right: 20px; }
+
+.heading{
+  font-family: "Georgia", serif;
+  font-size: 34px;
+  text-align: center;
+  margin: 6px 0 12px;
+  letter-spacing: 0.4px;
+}
+.subheading{
+  font-family: "Georgia", serif;
+  font-size: 34px;
+  margin-top: 18px;
+  text-align: center;
+}
+.lead{
+  color: #222;
+  line-height: 1.6;
+  font-size: 20px;
+  margin: 0 0 12px 0;
+  text-align: center;
+  font-family: 'Times New Roman', Times, serif;
+}
+.lead.small{ font-size:20px; color:black; }
+
+/* Center circular image wrapper */
+.center-circle-wrap{
+  width: 280px;
+  height: 280px;
+  margin: 50px auto 0; /* centered in the left column */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+ 
+}
+.center-circle{
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 18px 34px rgba(98, 97, 97, 0.6);
+  border: 6px solid #fff;
+  display:block;
+   transform: translateX(50%);
+}
+
+/* ===== right-side decorative circle & background ring ===== */
+.hero-right{
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;       /* decorative only */
+  overflow: visible;          /* allow the big circle to bleed off-screen */
+  min-height: 1px;
+ 
+}
+
+/* big teal ring behind the image (hero-right pseudo) */
+.hero-right::before{
+  content: "";
+  position: absolute;
+  /* position the large teal circle so only a left arc shows */
+  right: -230px;     /* adjust to push the ring more off-screen */
+  bottom: -40px;        /* vertical offset to align the arc with the image */
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  background: var(--teal);
+  z-index: 1;        /* behind the image */
+  box-shadow: 0 28px 70px rgba(20,20,20,0.20);
+  transform: translateX(0);
+  /* optional slightly darker inner-edge to increase depth */
+  /* background-image: radial-gradient(circle at 30% 30%, rgba(0,0,0,0.06), transparent 50%); */
+}
+
+/* the actual image circle */
+.right-circle{
+  /* size of the visible circle (the image itself) */
+  width: 920px;
+  height: 520px;
+  border-radius: 90%;
+  border-top-right-radius: 1%;
+  border-bottom-right-radius: 1%;
+  position: relative;
+  z-index: 2;                 /* sits above the teal ring */
+  background-position: 40% 40%; /* tune this to crop the shoe correctly */
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: 0 28px 70px rgba(20,20,20,0.18), inset 0 -6px 18px rgba(0,0,0,0.06);
+  transform: translateX(59%); /* pushes the circle right to create the 'half' look */
+  transition: transform .35s ease, box-shadow .35s ease;
+  will-change: transform;
+  border: 1px solid black;
+}
+
+/* subtle rim highlight on the visible left edge to match screenshot */
+.right-circle::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  top: 8%;
+  width: 90%;
+  height: 44%;
+  border-radius: 50%;
+  z-index: 3;
+  pointer-events: none;
+  /* gentle gradient to create the white ring/rim effect */
+  background: radial-gradient(circle at 8% 40%, rgba(255,255,255,0.18), rgba(255,255,255,0.06) 8%, transparent 20%);
+  mix-blend-mode: overlay;
+  opacity: 0.95;
+  transform: translateX(-6%);
+ 
+}
+
+/* hover micro animation controlled by framer-motion in your component; keep a fallback hover too */
+.hero-right:hover .right-circle {
+  transform: translateX(34%) scale(1.01);
+  box-shadow: 0 36px 90px rgba(20,20,20,0.22);
+}
+
+/* ===== responsive adjustments (override sizes/offsets) ===== */
+@media (max-width: 1100px) {
+  .right-circle { width: 420px; height: 420px; transform: translateX(40%); }
+  .hero-right::before { width: 520px; height: 520px; right: -120px; top: -18px; }
+  .right-circle { background-position: 70% 45%; }
+}
+
+@media (max-width: 820px) {
+  /* stack vertically on small screens and center the hero image */
+  .about-hero { grid-template-columns: 1fr; }
+  .hero-right {
+    order: -1;
+    margin: 18px auto 30px;
+    display: flex;
+    justify-content: center;
+  }
+  .hero-right::before { right: auto; left: 50%; transform: translateX(-24%); top: -30px; }
+  .right-circle { transform: translateX(0); width: 360px; height: 360px; background-position: 50% 40%; }
+}
+
+@media (max-width: 520px) {
+  .right-circle { display: none; } /* hide on very small screens if it clashes */
+  .hero-right::before { display: none; }
+}
+
+
+
+/* divider */
+.section-divider{
+
+
+  margin: 28px 0;
+}
+
+/* FEATURES row */
+.features{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  align-items: start;
+  margin-bottom: 36px;
+  padding-bottom: 8px;
+}
+.feature-card{
+
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  min-height: 140px;
+
+  transition: box-shadow .28s ease, transform .28s ease;
+}
+.feature-card h4{
+  font-size: 21px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+.feature-card p{
+  color: black;
+  font-size: 20px;
+  line-height: 1.2;
+
+}
+/* ---------- Breakpoint: ≤ 1024px (tablets / small laptops) ---------- */
+@media (max-width: 1024px) {
+  /* make the right decorative circle less huge and nudge it closer */
+  .about-hero { grid-template-columns: 1fr 380px; gap: 22px; }
+  .right-circle {
+    width: 320px;
+    height: 320px;
+    transform: translateX(12%);
+    background-position: 60% 45%;
+  }
+  .hero-right::before {
+    width: 320px;
+    height: 320px;
+    right: -10px;
+    bottom: -108px;
+  }
+
+  /* scale down the center circle a bit */
+  .center-circle-wrap { width: 240px; height: 240px; margin-top: 36px; }
+  .center-circle { width: 300px; height: 300px; border-width: 5px; }
+
+  /* slightly smaller headings */
+  .heading { font-size: 32px; }
+  .lead { font-size: 18px; }
+
+  /* features layout - keep 3 columns but reduce gap */
+  .features { gap: 20px; }
+}
+@media (max-width: 1000px){
+  .about-hero{ grid-template-columns: 1fr 360px; gap: 16px; }
+  .right-circle{ width: 360px; height: 360px; transform: translateX(40%); }
+}
+
+/* ---------- Breakpoint: ≤ 768px (large phones / small tablets) ---------- */
+@media (max-width: 768px) {
+  /* stack hero vertically and center everything */
+  .about-hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px 14px;
+  }
+
+  /* place decorative circle above the content and make it smaller */
+  .hero-right {
+    order: -1;
+    margin: 0 auto 10px;
+    display: flex;
+    justify-content: center;
+  }
+  .hero-right::before {
+    left: 23%;
+    right: auto;
+    transform: translateX(-20%);
+    top: 40px;
+    width: 300px;
+    height: 320px;
+  }
+  .right-circle {
+    width: 260px;
+    height: 260px;
+    transform: translateX(0);
+    background-position: 50% 40%;
+    border-radius: 50%;
+  }
+
+  /* center column image smaller and centered */
+  .center-circle-wrap { width: 180px; height: 180px; margin-top: 18px; }
+  .center-circle { width: 180px; height: 180px; border-width: 4px; transform: none; }
+
+  /* typography adjustments */
+  .heading { font-size: 26px; text-align: center; }
+  .lead { font-size: 16px; text-align: center; line-height: 1.5; }
+
+  /* Features: convert to single column for readability on small screens */
+  .features { grid-template-columns: 1fr; gap: 16px; padding: 0 8px 28px; }
+
+  /* reduce heavy shadows on small screens for performance / clarity */
+  .right-circle, .center-circle { box-shadow: 0 14px 32px rgba(20,20,20,0.12); }
+}
+
+/* responsivity */
+
+@media (max-width: 820px){
+  .about-hero{
+    grid-template-columns: 1fr; /* stack vertically */
+    padding-bottom: 0;
+  }
+  .hero-right{
+    order: -1; /* put image above on smaller screens if you like, or hide it */
+    margin-bottom: 18px;
+  }
+  .right-circle{ transform: translateX(12%); width: 320px; height: 320px; margin: 0 auto; }
+  .center-circle-wrap{ margin-top: 18px; }
+  .features{ grid-template-columns: 1fr; gap: 18px; }
+}
+@media (max-width: 520px){
+  .right-circle{ display:none; } /* hide the decorative big half-circle on very small screens */
+  .heading{ font-size:28px; }
+  .center-circle{ width:150px; height:150px; }
+}
